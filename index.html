@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Чішка Клікер</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <div class="layout">
+        <!-- Ліва колонка -->
+        <aside class="panel left-panel">
+            <div class="bakery-header">
+                <div class="header-row">
+                    <h1>Чішка Клікер</h1>
+                    <button id="sound-btn" type="button" class="sound-btn" title="Увімкнути/вимкнути звук">
+                        Звук: ON
+                    </button>
+                </div>
+                <div class="score-box">
+                    <div id="score" class="score">0</div>
+                    <div class="score-label">чішок</div>
+                    <div class="cps">
+                        за секунду: <strong id="cps">0</strong> · множник: <strong id="multiplier">x1.00</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="click-zone">
+                <div id="wallpaper-layer" class="wallpaper-layer" aria-hidden="true"></div>
+                <div id="building-orbit-layer" class="building-orbit-layer" aria-hidden="true"></div>
+                <div id="poop-layer" class="poop-layer" aria-hidden="true"></div>
+                <button id="click-btn" class="chishka-btn" aria-label="Клікнути по чішці">
+                    <img src="chishka.jpg" alt="Чешка" class="chishka-img">
+                </button>
+                <button id="golden-chishka" type="button" class="golden-chishka hidden" aria-label="Золота чішка">
+                    ✨👟✨
+                    <span>БОНУС!</span>
+                </button>
+            </div>
+
+
+            <button id="version-secret" type="button" class="left-footer secret-btn" title="???">
+                v0.4 · GitHub Pages Ready
+            </button>
+            <button id="vibe-credits-btn" type="button" class="vibe-credits-btn" aria-label="Навайбкожено by skoliozz">
+                навайбкожено <span class="skoliozz-purple">by skoliozz</span>
+            </button>
+
+        </aside>
+
+        <!-- Центральна колонка -->
+        <main class="panel center-panel">
+            <div id="center-wallpaper-layer" class="center-wallpaper-layer" aria-hidden="true"></div>
+
+            <div class="top-bar">
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="stats">Статистика</button>
+                    <button class="tab-btn" data-tab="upgrades">Покращення</button>
+                    <button class="tab-btn" data-tab="save">Збереження</button>
+                    <button class="tab-btn" data-tab="maxim">Максим</button>
+                    <button class="tab-btn" data-tab="achievements">Досягнення</button>
+                    <button class="tab-btn" data-tab="wallpapers">Шпалери</button>
+                    <button class="tab-btn" data-tab="skins" type="button">Магазин гучи санк питербурге</button>
+                </div>
+                <div id="ticker" class="ticker">
+                    Новини: сука максим пропердівся.
+                </div>
+            </div>
+
+            <div class="center-content">
+                <section id="tab-stats" class="tab-pane active">
+                    <h2>Статистика</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <span>Всього кліків</span>
+                            <strong id="stat-clicks">0</strong>
+                        </div>
+                        <div class="stat-card">
+                            <span>Сила кліку</span>
+                            <strong id="stat-power">1</strong>
+                        </div>
+                        <div class="stat-card">
+                            <span>Автокліків / сек</span>
+                            <strong id="stat-cps">0</strong>
+                        </div>
+                        <div class="stat-card">
+                            <span>Куплено предметів</span>
+                            <strong id="stat-bought">0</strong>
+                        </div>
+                        <div class="stat-card">
+                            <span>Зловлено золотих чішок</span>
+                            <strong id="stat-golden">0</strong>
+                        </div>
+                        <div class="stat-card">
+                            <span>Відкрито досягнень</span>
+                            <strong id="stat-ach">0</strong>
+                        </div>
+                        <div class="stats-extra-actions">
+                            <button id="open-videos-btn" type="button" class="action-btn">🎬 Купити та глянути відео</button>
+                        </div>
+                        <button id="open-music-btn" class="action-btn" type="button">🎵клік</button>
+                    </div>
+                </section>
+
+                <section id="tab-upgrades" class="tab-pane">
+                    <h2>Покращення кліку</h2>
+                    <div id="click-upgrades" class="card-list"></div>
+                </section>
+
+                <section id="tab-save" class="tab-pane">
+                    <h2>Збереження</h2>
+                    <p class="muted">Прогрес автоматично зберігається в браузері (localStorage).</p>
+                    <div class="save-actions">
+                        <button id="save-btn" type="button" class="action-btn">Зберегти зараз</button>
+                        <button id="reset-btn" type="button" class="action-btn danger">Скинути прогрес</button>
+                    </div>
+                </section>
+
+                <section id="tab-maxim" class="tab-pane">
+                    <div class="maxim-header">
+                        <h2>Максим</h2>
+                        <span class="muted">Какашок на екрані: <strong id="poop-count">0</strong></span>
+                    </div>
+                    <div id="maxim-grid" class="maxim-grid"></div>
+                </section>
+
+                <section id="tab-achievements" class="tab-pane">
+                    <div class="maxim-header">
+                        <h2>Досягнення</h2>
+                        <span class="muted">Відкрито: <strong id="ach-progress">0 / 0</strong></span>
+                    </div>
+                    <div id="achievements-list" class="card-list"></div>
+                </section>
+
+                <section id="tab-wallpapers" class="tab-pane">
+                    <div class="maxim-header">
+                        <h2>Шпалери</h2>
+                        <span class="muted">Відкрито: <strong id="wp-progress">1 / 21</strong></span>
+                    </div>
+
+                    <div class="wp-target-switch" role="group" aria-label="Куди ставити фон">
+                        <button type="button" class="wp-target-btn active" data-wp-target="chishka">Фон за чішкою</button>
+                        <button type="button" class="wp-target-btn" data-wp-target="center">Фон середнього меню</button>
+                    </div>
+
+                    <div id="wallpapers-grid" class="wp-grid"></div>
+                </section>
+
+                <section id="tab-skins" class="tab-pane">
+                    <h3>Скіни на чешку</h3>
+                    <div id="skins-grid" class="skins-grid"></div>
+                </section>
+
+            </div>
+        </main>
+
+        <!-- Права колонка: Магазин -->
+        <aside class="panel right-panel">
+            <div class="shop-header">
+                <h2>Магазин</h2>
+                <div class="bulk-switch">
+                    <button type="button" class="bulk-btn active" data-bulk="1">1</button>
+                    <button type="button" class="bulk-btn" data-bulk="10">10</button>
+                    <button type="button" class="bulk-btn" data-bulk="100">100</button>
+                </div>
+            </div>
+            <div id="shop-list" class="shop-list"></div>
+        </aside>
+    </div>
+
+    <div id="cloun-jumpscare" class="cloun-jumpscare" aria-hidden="true">
+        <img id="cloun-jumpscare-img" src="media/cloun.jpg" alt="">
+    </div>
+    <div id="video-shop-modal" class="modal-backdrop hidden" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Відеоархів (5 відео)</h3>
+                <button id="close-video-modal-btn" type="button" class="modal-close-btn" aria-label="Закрити">✕</button>
+            </div>
+            <div id="video-shop-list" class="video-shop-list"></div>
+        </div>
+    </div>
+
+    <div id="video-player-modal" class="modal-backdrop hidden" aria-hidden="true">
+        <div class="modal-card video-player-card">
+            <div class="modal-header">
+                <h3 id="video-player-title">Перегляд</h3>
+                <button id="close-video-player-btn" type="button" class="modal-close-btn" aria-label="Закрити">✕</button>
+            </div>
+            <div id="video-player-mount" class="video-player-mount"></div>
+        </div>
+    </div>
+
+    <audio id="bg-music-audio" preload="auto"></audio>
+
+    <div id="music-modal" class="modal-backdrop hidden" aria-hidden="true">
+        <div class="modal-card music-modal-card">
+            <div class="modal-header">
+                <h3>🎵 Плейлист</h3>
+                <button id="close-music-modal-btn" class="action-btn" type="button">✕</button>
+            </div>
+
+            <div class="music-now-playing">
+                <div id="music-current-title">Трек не вибрано</div>
+                <div class="music-controls">
+                    <button id="music-prev-btn" class="action-btn" type="button">⏮</button>
+                    <button id="music-play-btn" class="action-btn" type="button">▶️</button>
+                    <button id="music-next-btn" class="action-btn" type="button">⏭</button>
+                    <button id="music-shuffle-btn" class="action-btn" type="button">🔀 Рандом</button>
+                </div>
+                <label class="music-volume">
+                    Гучність
+                    <input id="music-volume-slider" type="range" min="0" max="1" step="0.01" value="0.4">
+                </label>
+            </div>
+
+            <div id="music-playlist-list" class="music-playlist-list"></div>
+        </div>
+    </div>
+    <script src="js/data.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/sound.js"></script>
+    <script src="js/orbit.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
